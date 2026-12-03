@@ -1,0 +1,47 @@
+name: Varredura diária de produtos
+
+on:
+  # Todo dia às 07:00 de Brasília (10:00 UTC). O schedule do GitHub pode
+  # atrasar algumas horas; também dá para rodar manualmente (workflow_dispatch).
+  schedule:
+    - cron: '0 10 * * *'
+  workflow_dispatch:         # permite rodar manualmente pelo GitHub
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Rodar varredura
+        env:
+          GREENAPI_INSTANCE: ${{ secrets.GREENAPI_INSTANCE }}
+          GREENAPI_TOKEN:    ${{ secrets.GREENAPI_TOKEN }}
+          GREENAPI_URL:      https://7107.api.greenapi.com
+          GREENAPI_DESTINO_PRIVADO: ${{ secrets.GREENAPI_DESTINO_PRIVADO }}
+        run: node verificar-produtos.js
+
+      # Publica as remoções: o script reescreve o app.js (tira os produtos
+      # fora do ar) e atualiza varredura-pendentes.json; o push dispara o
+      # deploy na Vercel. O e-mail do autor tem que ser
+      # vendasdigitais.ofc01@gmail.com ou o Vercel ignora o commit.
+      - name: Publicar remoções no site
+        run: |
+          git config user.name "Limite Verificador"
+          git config user.email "vendasdigitais.ofc01@gmail.com"
+          git add app.js varredura-pendentes.json
+          if git diff --cached --quiet; then
+            echo "Nada para publicar."
+          else
+            git commit -m "Varredura: remover produtos fora do ar"
+            git push
+          fi

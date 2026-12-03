@@ -1,0 +1,5 @@
+config.json
+historico-*.json
+relatorio-varredura.html
+node_modules/
+.vercel
