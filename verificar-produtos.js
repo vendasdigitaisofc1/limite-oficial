@@ -98,8 +98,8 @@ function montarMensagemWhatsApp(resultados, indisponiveis, data, removidos = [])
   const fora       = indisponiveis.length;
 
   const cabecalho =
-    `🔍 *Limite — Varredura diária*\n` +
-    `📅 ${data}\n\n` +
+    `🔍 *LIMITE*\n` +
+    `Varredura diária — 📅 ${data}\n\n` +
     `📦 *Total verificado:* ${total} produtos\n` +
     `✅ *Ativos:* ${ativos} produtos\n` +
     `❌ *Fora do ar:* ${fora} produto(s)`;
