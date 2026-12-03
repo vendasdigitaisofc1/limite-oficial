@@ -41,7 +41,10 @@ function enviarWhatsApp(mensagem) {
   const gHost = (process.env.GREENAPI_URL || CONFIG.greenapi?.apiUrl || 'https://api.green-api.com').replace(/^https?:\/\//, '').replace(/\/$/, '');
   if (gId && gTok && gDest) {
     return new Promise((resolve) => {
-      const corpo = JSON.stringify({ chatId: gDest, message: mensagem });
+      // A Green API exige o formato número@c.us (ou grupo@g.us / id@lid).
+      // Se o segredo tiver só os dígitos, completa aqui.
+      const chatId = gDest.includes('@') ? gDest : `${gDest}@c.us`;
+      const corpo = JSON.stringify({ chatId, message: mensagem });
       const req = https.request({
         host: gHost,
         path: `/waInstance${gId}/sendMessage/${gTok}`,
