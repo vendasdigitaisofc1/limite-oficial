@@ -24,7 +24,8 @@ try { CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), '
 function enviarWhatsApp(mensagem) {
   const gId   = process.env.GREENAPI_INSTANCE || CONFIG.greenapi?.instance;
   const gTok  = process.env.GREENAPI_TOKEN    || CONFIG.greenapi?.token;
-  const gDest = process.env.GREENAPI_DESTINO_PRIVADO || CONFIG.greenapi?.destino_privado;
+  let gDest = String(process.env.GREENAPI_DESTINO_PRIVADO || CONFIG.greenapi?.destino_privado || '').trim();
+  if (gDest && !gDest.includes('@')) gDest = gDest.replace(/\D/g, '') + '@c.us';
   const gHost = (process.env.GREENAPI_URL || CONFIG.greenapi?.apiUrl || 'https://api.green-api.com')
     .replace(/^https?:\/\//, '').replace(/\/$/, '');
   if (!gId || !gTok || !gDest) { console.log('⚠️ Sem credenciais do WhatsApp — nada enviado.'); return Promise.resolve(false); }
