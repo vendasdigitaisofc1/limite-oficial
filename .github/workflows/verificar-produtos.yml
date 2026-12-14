@@ -28,6 +28,7 @@ jobs:
           GREENAPI_TOKEN:    ${{ secrets.GREENAPI_TOKEN }}
           GREENAPI_URL:      https://7107.api.greenapi.com
           GREENAPI_DESTINO_PRIVADO: ${{ secrets.GREENAPI_DESTINO_PRIVADO }}
+          SEM_WHATSAPP: '1'
         run: node verificar-produtos.js
 
       # Publica as remoções: o script reescreve o app.js (tira os produtos

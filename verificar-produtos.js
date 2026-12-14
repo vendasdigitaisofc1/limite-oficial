@@ -22,6 +22,8 @@ try { CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), '
 // ── WhatsApp (Green API) — destino PRIVADO, nunca grupo ───────────────────────
 
 function enviarWhatsApp(mensagem) {
+  // Avisos desligados a pedido da Carla (14/12/2026); a varredura e as remoções continuam.
+  if (process.env.SEM_WHATSAPP) { console.log('Aviso no WhatsApp desligado.'); return Promise.resolve(true); }
   const gId   = process.env.GREENAPI_INSTANCE || CONFIG.greenapi?.instance;
   const gTok  = process.env.GREENAPI_TOKEN    || CONFIG.greenapi?.token;
   let gDest = String(process.env.GREENAPI_DESTINO_PRIVADO || CONFIG.greenapi?.destino_privado || '').trim();
