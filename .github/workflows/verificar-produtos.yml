@@ -1,10 +1,10 @@
 name: Varredura diária de produtos
 
 on:
-  # Todo dia às 07:00 de Brasília (10:00 UTC). O schedule do GitHub pode
+  # Todo dia cedo (05:17 de Brasília; o GitHub costuma atrasar). O schedule do GitHub pode
   # atrasar algumas horas; também dá para rodar manualmente (workflow_dispatch).
   schedule:
-    - cron: '0 10 * * *'
+    - cron: '17 8 * * *'
   workflow_dispatch:         # permite rodar manualmente pelo GitHub
 
 jobs:
@@ -38,10 +38,11 @@ jobs:
         run: |
           git config user.name "Limite Verificador"
           git config user.email "vendasdigitais.ofc01@gmail.com"
-          git add app.js varredura-pendentes.json
+          git add app.js palco.js varredura-pendentes.json
           if git diff --cached --quiet; then
             echo "Nada para publicar."
           else
             git commit -m "Varredura: remover produtos fora do ar"
+            git pull --rebase
             git push
           fi
