@@ -184,7 +184,7 @@ function removerDoApp(links) {
 }
 
 function retirar(produtos, indisponiveis) {
-  const ativa = true;
+  const ativa = process.env.REMOCAO_NUVEM === '1';
   const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
   const anteriores = new Map(carregarPendentes().map(p => [p.link, p]));
   const paraRemover = indisponiveis.filter(p => anteriores.get(p.link)?.primeiraVez < hoje);
