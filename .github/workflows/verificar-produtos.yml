@@ -1,10 +1,7 @@
 name: Varredura diária de produtos
 
 on:
-  # Todo dia cedo (05:17 de Brasília; o GitHub costuma atrasar). O schedule do GitHub pode
-  # atrasar algumas horas; também dá para rodar manualmente (workflow_dispatch).
-  schedule:
-    - cron: '17 8 * * *'
+  # Disparado pelo cron-job.org às 07:00 de Brasília (junto com MegaClik e ÍNTIMO) via API workflow_dispatch.
   workflow_dispatch:         # permite rodar manualmente pelo GitHub
 
 jobs:
